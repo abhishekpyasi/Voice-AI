@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Voice Assistant";
+}
+
+<div class="container">
+    <h2>Connect with Casey, your AI assistant!</h2>
+
+    <!-- Single Mic Button -->
+    <div class="mic-wrapper">
+        <button id="micButton" class="mic-btn idle">
+            <img src="~/images/mic.png" alt="Mic" class="mic-icon">
+        </button>
+    </div>
+
+    <div class="output-section">
+        <p><strong id="status"></strong></p>
+        <p><strong>You :</strong> <span id="transcription"></span></p>
+        <p><strong>Casey :</strong> <span id="ai_response"></span></p>
+    </div>
+
+    <div id="audioContainer" class="hidden">
+        <audio id="responseAudio" controls></audio>
+    </div>
+</div>

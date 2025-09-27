@@ -1,0 +1,247 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 300;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mic-wrapper {
+    margin: 30px 0;
+    position: relative;
+}
+
+.mic-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .mic-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .mic-btn.idle {
+        background: linear-gradient(145deg, #667eea, #764ba2);
+    }
+
+    .mic-btn.active {
+        background: linear-gradient(145deg, #ff6b6b, #ee5a24);
+        animation: pulse 2s infinite;
+    }
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 107, 107, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+    }
+}
+
+.mic-icon {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+}
+
+.output-section {
+    margin-top: 30px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    .output-section p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    .output-section strong {
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+#status {
+    color: #00ff88;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px !important;
+    font-size: 18px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#transcription, #ai_response {
+    color: #ffffff;
+    font-weight: 400;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    margin-top: 10px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+
+#audioContainer {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    #audioContainer.hidden {
+        display: none;
+    }
+
+#responseAudio {
+    width: 100%;
+    height: 40px;
+    outline: none;
+}
+
+    #responseAudio::-webkit-media-controls-panel {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+/* Loading animation for status */
+.loading {
+    display: inline-block;
+    position: relative;
+}
+
+    .loading::after {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid #00ff88;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+    }
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .mic-btn {
+        width: 100px;
+        height: 100px;
+    }
+
+    .mic-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .output-section {
+        padding: 20px;
+    }
+
+        .output-section p {
+            font-size: 14px;
+        }
+}
+
+/* Smooth transitions for content */
+#transcription, #ai_response {
+    transition: all 0.3s ease;
+}
+
+    #transcription:not(:empty), #ai_response:not(:empty) {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+/* Error state styling */
+.error {
+    color: #ff6b6b !important;
+}
+
+.success {
+    color: #00ff88 !important;
+}
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}
